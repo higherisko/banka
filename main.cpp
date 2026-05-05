@@ -47,6 +47,15 @@ class account {
             return login(tryAddress,tryPass);
         }
 
+        void logout(std::string tryAddress) {
+            for (int i = 0; i<sessions.size(); i++) {
+                if (sessions.at(i).address == tryAddress && sessions.at(i).connected) {
+                    sessions.at(i).connected = false;
+                    return;
+                }
+            }
+        }
+
         bool askIfLog(std::string address) {
             for (int i = 0; i<sessions.size(); i++) {
                 if (sessions[i].address == address && sessions[i].connected) {
@@ -104,6 +113,9 @@ int main() {
             }
             std::cout << "\nLogged into " + accounts[connectedTo].getName() + " >";
             std::cin >> input;
+            if (input == "logout") {
+                accounts[connectedTo].logout("test");
+            }
         }
     }
 
